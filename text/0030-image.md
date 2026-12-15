@@ -1,7 +1,7 @@
 # RFC: `std.image`, image decoding and preprocessing
 
-* Status: draft
-* Pull request: #
+* Status: accepted
+* Pull request: #30
 * Issues: telvax/telvax#532
 * Implementation: (none yet)
 
