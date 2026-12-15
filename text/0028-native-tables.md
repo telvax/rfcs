@@ -1,6 +1,6 @@
 # RFC: native backend for tables and column operations
 
-* Status: draft
+* Status: accepted
 * Pull request: #28
 * Issues: telvax/telvax#486
 * Implementation: (none yet)
