@@ -1,7 +1,7 @@
 # RFC: script mode — no `let`, no `?`, no declared types
 
-* Status: draft
-* Pull request: #
+* Status: accepted
+* Pull request: #34
 * Issues: telvax/telvax#479
 * Implementation: (none yet)
 
