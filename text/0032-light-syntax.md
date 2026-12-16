@@ -1,7 +1,7 @@
 # RFC: lighter syntax for std imports and inferred types
 
-* Status: draft
-* Pull request: #
+* Status: accepted
+* Pull request: #32
 * Issues: telvax/telvax#479
 * Implementation: (none yet)
 
