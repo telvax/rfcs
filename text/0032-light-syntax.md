@@ -1,9 +1,9 @@
 # RFC: lighter syntax for std imports and inferred types
 
-* Status: accepted
+* Status: implemented
 * Pull request: #32
 * Issues: telvax/telvax#479
-* Implementation: (none yet)
+* Implementation: telvax/telvax#541
 
 ## Summary
 
