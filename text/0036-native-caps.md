@@ -1,7 +1,7 @@
 # RFC: native capability packages for `tvpm`
 
-* Status: draft
-* Pull request: #
+* Status: accepted
+* Pull request: #36
 * Issues: telvax/telvax#398
 * Implementation: (none yet)
 
