@@ -1,7 +1,7 @@
 # RFC: native logistic head fitting in `std.ml`
 
 * Status: draft
-* Pull request: #
+* Pull request: #46
 * Issues: telvax/telvax#582
 * Implementation: (link, when there is one)
 
