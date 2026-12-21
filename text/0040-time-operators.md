@@ -1,7 +1,7 @@
 # RFC: operators for Date, Timestamp and Duration
 
 * Status: draft
-* Pull request: #
+* Pull request: #40
 * Issues: telvax/telvax#481
 * Implementation: (link, when there is one)
 
