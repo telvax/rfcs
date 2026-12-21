@@ -1,7 +1,7 @@
 # RFC: importing names from std modules
 
 * Status: draft
-* Pull request: #
+* Pull request: #39
 * Issues: telvax/telvax#479
 * Implementation: (link, when there is one)
 
