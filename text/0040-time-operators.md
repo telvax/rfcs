@@ -1,9 +1,9 @@
 # RFC: operators for Date, Timestamp and Duration
 
-* Status: draft
+* Status: accepted
 * Pull request: #40
 * Issues: telvax/telvax#481
-* Implementation: (link, when there is one)
+* Implementation: [telvax/telvax#614](https://github.com/telvax/telvax/pull/614)
 
 ## Summary
 
