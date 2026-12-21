@@ -1,7 +1,7 @@
 # RFC: lazy and streaming tables
 
 * Status: draft
-* Pull request: #
+* Pull request: #42
 * Issues: telvax/telvax#483
 * Implementation: (link, when there is one)
 
