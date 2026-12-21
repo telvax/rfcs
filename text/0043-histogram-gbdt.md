@@ -1,7 +1,7 @@
 # RFC: histogram gradient boosting in `std.ml`
 
 * Status: draft
-* Pull request: #
+* Pull request: #43
 * Issues: telvax/telvax#499
 * Implementation: (none yet)
 
