@@ -49,8 +49,8 @@ std.onnx.providers() -> List[Text]
 ```
 
 `provider` is one of `cpu`, `cuda`, `tensorrt`, `directml` or `coreml`. `providers()` reports the providers compiled
-into the loaded runtime, so a program or a health endpoint can say what a machine actually supports; it returns an
-empty list with the same install hint when the capability is missing.
+into this build; a capability containing them is still required at run time. A program or a health endpoint can
+therefore say what the binary supports; the call returns an error with the install hint when the capability is missing.
 
 Errors name the missing piece and are returned as `Err`, never silently downgraded to CPU:
 
