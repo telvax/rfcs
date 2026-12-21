@@ -35,9 +35,11 @@ match std.onnx.load("encoder.onnx", "cuda"):
 Today the second argument is an error and the model silently uses the CPU. A program that needs a GPU cannot express
 which device it wants, cannot check what a deployment supports, and cannot tell a missing driver from a missing model.
 
-AMD is a different problem: `ort` publishes no prebuilt ROCm/MIGraphX artifact, and `cuda_array_interface` is
-NVIDIA-specific. This RFC does not pretend a CUDA API covers AMD; it defines the shape so the DLPack/Vulkan path
-(#489) can join later.
+AMD has a working path that does not need ROCm: every Windows build of ONNX Runtime ships the DirectML provider, and
+it runs on Radeon GPUs. ONNX Runtime removed the ROCm execution provider after 1.23 in favour of MIGraphX, whose
+supported list (gfx1030, gfx110x, gfx120x and Instinct) does not include the RDNA1 gfx1010 of a Radeon RX 5600 XT —
+and AMD's MIGraphX wheels are Ubuntu-only. DirectML is therefore the AMD provider on Windows; DLPack/Vulkan (#489) is
+the path for native kernels and for Linux. This RFC does not pretend a CUDA API covers AMD.
 
 ## Design
 
@@ -102,9 +104,9 @@ Device buffers are adopted, not copied:
   same operations to these kernels.
 * An operation that cannot run on a device tensor is an error naming the construct, consistent with the native
   backend's other unsupported-construct diagnostics (#455). No implicit host round trip is inserted.
-* AMD is explicitly out of scope: interop goes through DLPack capsules (#489) and native kernels through `wgpu` with
-  Vulkan, not through `cuda_array_interface`. A `rocm` provider needs ORT compiled locally or a `load-dynamic` library
-  supplied by the user, and is a later RFC once prebuilt artifacts exist.
+* For model inference on AMD, `directml` is the provider on Windows — no ROCm stack is needed. Native kernels for AMD
+  go through DLPack capsules (#489) and `wgpu` with Vulkan, not through `cuda_array_interface`. `rocm`/MIGraphX is a
+  later RFC, for a supported AMD GPU and a Linux distribution with AMD's wheels; gfx1010 (RX 5600 XT) is not supported.
 
 The `ort` crate needs the `cuda` feature for the provider, and `preload-dylibs` (or equivalent DLL preloading) so the
 CUDA 13 / cuDNN 9 runtime libraries are found on Windows without asking users to edit `PATH`. The Python smoke test
@@ -112,9 +114,12 @@ showed exactly this: without preloading, the provider is listed but the session 
 
 ### 4. Verification
 
-* On hardware: an RTX 1000 Ada machine (driver 581.60, CUDA 13.0) loads a small ONNX model with `provider = "cuda"`;
-  `std.onnx.providers()` contains `cuda`, the output matches the CPU path to a stated tolerance, and `nvidia-smi`
-  shows the GPU in use during `run`.
+* On NVIDIA hardware: an RTX 1000 Ada machine (driver 581.60, CUDA 13.0) loads a small ONNX model with
+  `provider = "cuda"`; `std.onnx.providers()` contains `cuda`, the output matches the CPU path to a stated tolerance,
+  and `nvidia-smi` showed 58% GPU utilisation and 359 MiB during 20 Add ops over 4096x4096 tensors.
+* On AMD hardware: a Windows 11 Pro machine with a Radeon RX 5600 XT loads the same kind of model with
+  `provider = "directml"` from the `onnxruntime-directml` DLL; `DmlExecutionProvider` activates in Python and
+  `std.onnx.load(..., "directml")` plus 20 `run` calls succeed in Telvax on the RDNA1 GPU.
 * Without hardware: CI uses stand-in provider objects to check option parsing, the availability list and every error
   message above; a missing capability and a missing driver are separate tests.
 * DLPack and device-pointer tests from NumPy, PyTorch and JAX stay pointer-equality tests (#489).
@@ -132,6 +137,7 @@ showed exactly this: without preloading, the provider is listed but the session 
 * **A typed `Provider` enum instead of `Text`.** Attractive, but it adds a new type to the std signature; this RFC
   starts with a string and leaves the enum to a later edition if strings prove too loose.
 * **CUDA array interface for AMD too.** Rejected: NVIDIA-specific; DLPack is the protocol PyTorch, JAX and ROCm speak.
+  For *inference* on Windows AMD GPUs, DirectML is used instead.
 * **Compile ONNX Runtime from source in CI for every provider.** Rejected: over an hour per build; use the signed
   prebuilt artifacts and verify their attestation.
 
@@ -144,4 +150,5 @@ showed exactly this: without preloading, the provider is listed but the session 
   preloaded from a user's PyTorch/ROCm stack?
 * Are element-wise ops plus matmul the right first kernels, or should `std.nn` (#490) define the op set they must
   support before any kernel is written?
-* When should `rocm`/MIGraphX be proposed, given that no prebuilt artifact exists today?
+* When should `rocm`/MIGraphX be proposed for Linux and a supported AMD GPU, given that the RX 5600 XT (gfx1010)
+  is outside its supported list?
