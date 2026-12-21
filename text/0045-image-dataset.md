@@ -4,7 +4,7 @@
 * Pull request: #45
 * Issues: telvax/telvax#588
 * Related: RFC 0030 (`std.image`), RFC 0034 (script mode and dynamic frames)
-* Implementation: (link, when there is one)
+* Implementation: telvax/telvax#611
 
 ## Summary
 
