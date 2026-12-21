@@ -1,7 +1,7 @@
 # RFC: `tvdev` — local development and build tools
 
-* Status: draft
-* Pull request: #
+* Status: accepted
+* Pull request: #37
 * Issues: (none yet)
 * Implementation: (none)
 
