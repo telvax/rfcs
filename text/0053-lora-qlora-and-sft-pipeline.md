@@ -149,17 +149,20 @@ std.lora.sft_loss(model: LoRAModel, batch: Batch) -> Tensor[f32, 1]
 ```telvax
 let opts = std.lora.Options::new(16, 32.0, 0.05)
 let base = std.transformer.load(base_dir)
-let model = std.lora.wrap(base, opts, seed)
+let model = std.lora.wrap(base, opts, seed)          # base params frozen, A/B watched as Var handles
 let opt = std.optim.AdamW::new(2e-4, 0.9, 0.95, 1e-8, 0.0)
+opt.set_schedule(std.optim.CosineSchedule::new(total_steps, 0.0, warmup_steps))
 let acc = std.optim.accumulate(4)
-for batch in std.data.batches(encoded, 4, pad_id, true, seed):
-    let tape = std.autograd.Tape::new()
-    let loss = std.lora.sft_loss(model, batch)
-    acc.backward(tape, loss)
-    if acc.ready():
-        std.optim.clip_grad_norm(tape, 1.0)
-        std.optim.step(opt, tape, t, acc)
-    std.autograd.checkpoint(tape, ...) # optional per-block rematerialization, RFC 0051
+var t = 0
+for epoch in 0..2:
+    for batch in std.data.batches(encoded, 4, pad_id, true, seed):
+        let tape = std.autograd.Tape::new()
+        let loss = std.lora.sft_loss(model, batch)
+        acc.backward(tape, loss)
+        if acc.ready():
+            std.optim.clip_grad_norm(tape, 1.0)
+            opt.step(tape, t, acc)
+            t = t + 1
 ```
 
 * CLI: `telvax finetune --base <dir> --data <jsonl> [--lora r=16,alpha=32,dropout=0.05]
