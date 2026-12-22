@@ -244,7 +244,7 @@ GPU or 3B checkpoint is required.
 1. Dtype conversion table: exact `f16`/`bf16` -> `f32`, round-to-nearest-even ties (`0.5`,
    `1.5`, `3.0` in bf16), overflow to `inf`, NaN/Inf propagation, and every row of the promotion
    table including `f16 + bf16 -> f32` and the named error for that pair.
-2. Broadcasting: `[B,T,C] + [C]`, `[B,H,T,S] + [B,1,1,S]`, `[2,1,4,8] + [3,8]`; parity vs an
+2. Broadcasting: `[B,T,C] + [C]`, `[B,H,T,S] + [B,1,1,S]`, `[2,1,4,8] + [1,4,8]`; parity vs an
    explicit f32 expanded reference; shape-error diagnostics for both checker and runtime.
 3. Axis reductions: `sum`/`mean`/`max`/`argmax` over positive and negative axes with
    `keepdims` true/false, 1-arg backward-compatible forms, and pairwise-128 order pinned against
