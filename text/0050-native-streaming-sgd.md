@@ -1,7 +1,7 @@
 # RFC: native streaming SGD kernel and numerical accumulation contract
 
 * Status: draft
-* Pull request: #
+* Pull request: #50
 * Implementation: (link, when there is one)
 
 ## Summary
@@ -64,7 +64,7 @@ Two entry points share one native kernel:
   batch_size: Int, l2: Float) -> LogisticSGDModel`
 * `std.ml.fit_logistic_sgd_batches(batches: BatchStream[f64, D], y_column: Text, epochs: Int,
   learning_rate: Float, batch_size: Int, l2: Float) -> LogisticSGDModel`, where `BatchStream[f64, D]` is
-  produced by the Arrow columnar pipeline in the companion RFC on the columnar feature pipeline.
+  produced by the Arrow columnar pipeline in RFC 0047 (#47).
 
 `LogisticSGDModel` holds `weights: Tensor[f64, D]` and `bias: Float`. `predict_logistic_sgd(model, x)`
 computes the stable sigmoid of `x @ weights + bias` using the same accumulation contract as training.
@@ -90,7 +90,7 @@ This is the same objective, batch order and update rule as `docs/spec.md` sectio
 ### 3. Numerical accumulation contract
 
 Define one deterministic order for f64 dot products, `std.tensor.matmul` (matrix-vector and
-matrix-matrix), and the table reductions `AVG`/`STDDEV_POP`/`sum`/`mean` (companion columnar RFC):
+matrix-matrix), and the table reductions `AVG`/`STDDEV_POP`/`sum`/`mean` (RFC 0047, #47):
 
 * **Pairwise summation**: split the reduction dimension into contiguous blocks of 128 values, sum each
   block left-to-right in index order, then pairwise-combine the block totals (halving left-to-right, odd
