@@ -2,6 +2,7 @@
 
 * Status: draft
 * Pull request: #50
+* Issues: telvax/telvax#634, telvax/telvax#635, telvax/telvax#636, telvax/telvax#638
 * Implementation: (link, when there is one)
 
 ## Summary
