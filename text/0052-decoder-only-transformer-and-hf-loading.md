@@ -88,7 +88,7 @@ Validation rules (checker at load time, named errors):
 
 `std.transformer.load(dir)` resolves `config.json`, `model.safetensors` or
 `model.safetensors.index.json`, and `tokenizer.json` (or `tokenizer.model`), maps HF parameter
-names into `CausalLM`, and returns watchable named parameter tensors compatible with
+names into `CausalLM`, and returns named parameter tensors that can be wrapped with
 `std.autograd.watch` (RFC 0051) and `std.lora.wrap` (RFC 0053). HF weights are stored in
 `[out_features, in_features]` layout; every linear projects `x @ W^T`. Missing keys are a hard
 error listing the offending names; unexpected keys are ignored unless `strict = true`.
