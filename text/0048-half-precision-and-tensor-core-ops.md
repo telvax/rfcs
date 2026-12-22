@@ -1,6 +1,6 @@
 # RFC: f16/bf16 tensors, broadcasting, axis reductions and batched GEMM
 
-* Status: draft
+* Status: accepted
 * Pull request: #48
 * Issues: telvax/telvax#619, telvax/telvax#620
 * Related: telvax/telvax#630, RFC 0050 (accumulation contract), RFC 0051 (autodiff), RFC 0052 (Transformer)
