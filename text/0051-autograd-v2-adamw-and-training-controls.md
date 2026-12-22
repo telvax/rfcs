@@ -44,14 +44,15 @@ Existing `std.nn` v1 names (`Tape::new`, `bind`, `param`, `init`, `linear`, `add
 `matmul`, `scale`, `relu`, `sigmoid`, `tanh`, `softmax`, `sum`, `mean`, `mse`, `bce`,
 `cross_entropy`, `backward`, `grad`, `SGD::new`, `Adam::new`, `step`) remain available as aliases
 onto the same implementation. Their `f32` behaviour and numerical results do not change;
-`std.nn.bind` is `std.autograd.watch` with `trainable = true`, and `std.nn.step(tape)` calls
-`std.optim.step` with the handle's optimizer.
+`std.nn.bind(tape, name, tensor)` is the v1 tape-scoped alias of
+`std.autograd.watch(name, tensor)` (associating the resulting `Var` with `tape`), and
+`std.nn.step(tape)` calls `std.optim.step` with the handle's optimizer.
 
 ### 2. Tape and variable API
 
 ```text
 std.autograd.Tape::new() -> Tape
-std.autograd.watch(tape: Tape, name: Text, x: Tensor[d, ...],
+std.autograd.watch(name: Text, x: Tensor[d, ...],
                    trainable: Bool = true, no_decay: Bool = false) -> Var[d, ...]
 std.autograd.Var::value(v: Var[d, ...]) -> Tensor[d, ...]
 std.autograd.Var::requires_grad(v: Var[d, ...]) -> Bool
@@ -68,8 +69,10 @@ std.autograd.checkpoint(tape: Tape, segment: (Tape) -> R) -> R
 ```
 
 * `Var[d, ...]` carries its static shape and dtype, so the checker reuses the `std.tensor` shape
-  and promotion rules (RFC 0048) for every op. `watch` must be called before the forward pass;
-  reading `Var::value()` returns a fresh tensor, as in RFC 0041.
+  and promotion rules (RFC 0048) for every op. `watch` creates a named parameter handle once,
+  outside any single forward pass, so long-lived model parameters (RFC 0052/0053) work with
+  multi-call tapes; any `Tape` that sees an op on that `Var` records its adjoint, and optimizer
+  slots are keyed by `Var.name`. Reading `Var::value()` returns a fresh tensor, as in RFC 0041.
 * A tape is **dynamic and multi-call**: every differentiable op invoked while `tape` is active
   appends a node with its inputs, output and backward closure. Sequential forward calls (e.g.
   `microsteps` of gradient accumulation or a KV-cached prefill and decode) append to the same
@@ -186,7 +189,7 @@ std.autograd.grad: gradient shape [4, 8] does not match parameter `wq` shape [8,
 std.autograd.grad: gradient dtype f32 does not match expected f32 for `wq`
 std.autograd.no_grad: cannot record differentiable op `matmul` inside a no_grad scope
 std.autograd.checkpoint: segment must return a differentiable tensor, found Int
-std.autograd.watch: parameter `wq` is already watched on this tape
+std.autograd.watch: parameter `wq` is already watched
 std.optim.step: `AdamW` has a schedule attached; pass the step index `t`
 std.optim.clip_grad_norm: max_norm must be positive, found 0
 std.optim.accumulate: expected 4 backward calls before step, got 3
