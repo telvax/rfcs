@@ -1,6 +1,6 @@
 # RFC: LoRA, QLoRA and supervised fine-tuning in Telvax
 
-* Status: draft
+* Status: accepted
 * Pull request: #53
 * Issues: telvax/telvax#628
 * Related: telvax/telvax#630, RFC 0048 (dtypes), RFC 0051 (autodiff/AdamW), RFC 0052 (Transformer/HF loading), RFC 0054 (checkpoints/benchmark)
