@@ -1,6 +1,6 @@
 # RFC: CUDA host launcher and device-resident training kernels
 
-* Status: draft
+* Status: accepted
 * Pull request: #49
 * Issues: telvax/telvax#621, telvax/telvax#622
 * Related: telvax/telvax#592, telvax/telvax#613, telvax/telvax#630, RFC 0038 (#38), RFC 0041 (#41), RFC 0048 (#48), RFC 0050 (#50), RFC 0051 (#51)
