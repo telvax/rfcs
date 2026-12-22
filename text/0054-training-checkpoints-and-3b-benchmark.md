@@ -1,6 +1,6 @@
 # RFC: resumable training checkpoints and a reproducible 3B validation benchmark
 
-* Status: draft
+* Status: accepted
 * Pull request: #54
 * Issues: telvax/telvax#629, telvax/telvax#630
 * Related: RFC 0048 (dtypes/accumulation), RFC 0050 (deterministic reductions), RFC 0051 (optimizer state), RFC 0052 (HF models), RFC 0053 (LoRA/QLoRA/SFT)
