@@ -99,8 +99,8 @@ last). Nulls are skipped; the order of surviving values is the physical batch or
 This matches Polars' pairwise summation so that `customer_amount_mean`, `amount_z` and train-only feature
 statistics are bit-identical to the Python reference and produce the same feature SHA-256. Checker/runtime
 tests pin the algorithm against fixed vectors with cancellation-heavy ordering and against the Python reference
-checksum. `std.table.sum`/`std.table.mean` (RFC 0044) adopt the same order; the companion RFC on the native
-SGD kernel defines the matching contract for tensor kernels.
+checksum. `std.table.sum`/`std.table.mean` (RFC 0044) adopt the same order; RFC 0050 (#50) defines the
+matching contract for tensor kernels.
 
 ### 3. Order-preserving dedup and sort semantics
 
@@ -121,7 +121,7 @@ Add `t.column(name: Text) -> Column[Float]` (and the other primitive element typ
 the boundary. `Column[T]` is an immutable view over the Arrow buffer(s) with an optional validity bitmap;
 accessing a column of a contiguous single batch performs no copy and no per-element `Value` boxing. A lazy
 table is materialized only at the point where a contiguous buffer is required; multi-batch columns expose
-batch views to native kernels (companion SGD RFC) so split, standardization, training and inference read Arrow
+batch views to native kernels (RFC 0050, #50) so split, standardization, training and inference read Arrow
 buffers directly instead of `List[List[Float]]`.
 
 ### 5. Verification and targets
