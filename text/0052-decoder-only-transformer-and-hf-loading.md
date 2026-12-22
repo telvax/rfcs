@@ -1,6 +1,6 @@
 # RFC: native decoder-only Transformer and Hugging Face model loading
 
-* Status: draft
+* Status: accepted
 * Pull request: #52
 * Issues: telvax/telvax#626, telvax/telvax#627
 * Related: telvax/telvax#630, RFC 0048 (dtypes/ops), RFC 0051 (autodiff), RFC 0053 (LoRA/QLoRA), RFC 0054 (3B benchmark)
