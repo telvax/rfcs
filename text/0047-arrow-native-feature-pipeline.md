@@ -3,7 +3,7 @@
 * Status: accepted
 * Pull request: #47
 * Issues: telvax/telvax#631, telvax/telvax#632, telvax/telvax#633, telvax/telvax#635, telvax/telvax#636, telvax/telvax#637, telvax/telvax#638
-* Implementation: telvax/telvax#640 (`std.bytes.from_floats`), with the columnar feature pipeline and native sort landing in follow-up PRs.
+* Implementation: telvax/telvax#640 (`std.bytes.from_floats` / #637), #641 (native sort / #633), #643 (amortized list append / #632), #645 (Arrow-native feature pipeline lowering / #631), #646 (measured status / #636). Companion deterministic f64 accumulation (#635, #639) and native streaming SGD (#634, #642) follow RFC 0050.
 
 ## Summary
 
