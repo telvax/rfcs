@@ -1,9 +1,9 @@
 # RFC: Arrow-native columnar feature pipeline and deterministic reductions
 
-* Status: draft
+* Status: accepted
 * Pull request: #47
 * Issues: telvax/telvax#631, telvax/telvax#632, telvax/telvax#633, telvax/telvax#635, telvax/telvax#636, telvax/telvax#637, telvax/telvax#638
-* Implementation: (link, when there is one)
+* Implementation: telvax/telvax#640 (`std.bytes.from_floats`), with the columnar feature pipeline and native sort landing in follow-up PRs.
 
 ## Summary
 
