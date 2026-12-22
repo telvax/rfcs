@@ -1,7 +1,7 @@
 # RFC: Arrow-native columnar feature pipeline and deterministic reductions
 
 * Status: draft
-* Pull request: #
+* Pull request: #47
 * Implementation: (link, when there is one)
 
 ## Summary
