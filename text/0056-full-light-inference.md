@@ -1,6 +1,6 @@
 # RFC: full light-syntax inference (defaults, call sites, Parquet schema and structural records)
 
-* Status: draft
+* Status: accepted
 * Pull request: #56
 * Issues: telvax/telvax#479, telvax/telvax#638, telvax/telvax#666
 * Related: RFC 0032, RFC 0034, RFC 0039, RFC 0042, RFC 0047
