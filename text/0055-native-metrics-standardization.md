@@ -1,6 +1,6 @@
 # RFC: native standardization and evaluation metrics over compact columns
 
-* Status: draft
+* Status: accepted
 * Pull request: #55
 * Issues: telvax/telvax#664, telvax/telvax#665
 * Related: RFC 0047, RFC 0050
