@@ -1,10 +1,10 @@
 # RFC: f16/bf16 tensors, broadcasting, axis reductions and batched GEMM
 
-* Status: accepted
+* Status: implemented
 * Pull request: #48
 * Issues: telvax/telvax#619, telvax/telvax#620
 * Related: telvax/telvax#630, RFC 0050 (accumulation contract), RFC 0051 (autodiff), RFC 0052 (Transformer)
-* Implementation: (none yet)
+* Implementation: telvax/telvax#644 (`60c228c`), telvax/telvax#647 (`1d5eb5e`) on CPU; native MLIR/LLVM lowering and NEON/AVX2 GEMM deferred
 
 ## Summary
 

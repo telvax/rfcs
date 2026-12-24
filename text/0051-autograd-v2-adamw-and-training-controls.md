@@ -1,10 +1,10 @@
 # RFC: generalized reverse-mode autodiff, AdamW and training controls
 
-* Status: accepted
+* Status: implemented
 * Pull request: #51
 * Issues: telvax/telvax#623, telvax/telvax#624, telvax/telvax#625
 * Related: telvax/telvax#622, telvax/telvax#630, RFC 0041 (`std.nn` v1), RFC 0048 (tensor ops/dtypes), RFC 0050 (accumulation contract), RFC 0053 (LoRA), RFC 0054 (checkpoints)
-* Implementation: (none yet)
+* Implementation: telvax/telvax#650 (`139abbd`), #658 (`253bc19`), #659 (`915c7c5`); tape lifetime fix tracked in telvax/telvax#688
 
 ## Summary
 
