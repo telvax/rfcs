@@ -1,9 +1,9 @@
 # RFC: `tvdev` — local development and build tools
 
-* Status: accepted
+* Status: implemented
 * Pull request: #37
 * Issues: (none yet)
-* Implementation: (none)
+* Implementation: telvax/devtools (`tvdev v0.1.0`), telvax/telvax `.tvdev.toml` + `devtools.lock`
 
 ## Summary
 
