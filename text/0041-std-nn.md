@@ -1,9 +1,9 @@
 # RFC: `std.nn` — tensors, reverse-mode autodiff and training in Telvax
 
-* Status: draft
+* Status: implemented
 * Pull request: #41
 * Issues: telvax/telvax#490
-* Implementation: (none yet)
+* Implementation: telvax/telvax (`std.nn`, `std.autograd`, `std.optim`)
 
 ## Summary
 

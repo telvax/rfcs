@@ -1,9 +1,9 @@
 # RFC: importing names from std modules
 
-* Status: draft
+* Status: implemented
 * Pull request: #39
 * Issues: telvax/telvax#479
-* Implementation: (link, when there is one)
+* Implementation: telvax/telvax (`from ... import`, `use std.<module>.*`)
 
 ## Summary
 
