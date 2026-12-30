@@ -1,6 +1,6 @@
 # RFC: light syntax completion (no `let`, no `type`, no `std.`)
 
-* Status: draft
+* Status: implemented
 * Pull request: #60
 * Implementation: telvax/telvax#747, #748, #749, #750, #751, #752
 
