@@ -1,6 +1,6 @@
 # RFC: CUDA host launcher and device-resident training kernels
 
-* Status: accepted (slice (a) implemented; slice (b) pending)
+* Status: accepted (slice (a) and real-GPU CUDA functional validation on RTX 1000 Ada implemented; RTX 5090 sm_120 / 3B slice pending)
 * Pull request: #49
 * Issues: telvax/telvax#621, telvax/telvax#622
 * Related: telvax/telvax#592, telvax/telvax#613, telvax/telvax#630, RFC 0038 (#38), RFC 0041 (#41), RFC 0048 (#48), RFC 0050 (#50), RFC 0051 (#51)
