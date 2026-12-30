@@ -1,6 +1,6 @@
 # RFC: a cache with a size limit and an expiry
 
-* Status: accepted
+* Status: implemented
 * Issues: telvax/telvax#173
 * Implementation: telvax/telvax (pull request to be linked)
 

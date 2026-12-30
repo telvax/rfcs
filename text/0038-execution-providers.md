@@ -1,6 +1,6 @@
 # RFC: execution providers and the first GPU path
 
-* Status: accepted
+* Status: implemented
 * Pull request: #38
 * Issues: telvax/telvax#487
 * Related: #489 (DLPack), #490 (`std.nn`), RFC 0036 (native capability packages)

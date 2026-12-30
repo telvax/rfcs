@@ -1,6 +1,6 @@
 # RFC: labelled counters and the time of a request
 
-* Status: accepted
+* Status: implemented
 * Issues: telvax/telvax#172
 * Implementation: telvax/telvax (pull request to be linked)
 

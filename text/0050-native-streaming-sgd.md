@@ -1,6 +1,6 @@
 # RFC: native streaming SGD kernel and numerical accumulation contract
 
-* Status: accepted
+* Status: implemented
 * Pull request: #50
 * Issues: telvax/telvax#634, telvax/telvax#635, telvax/telvax#636, telvax/telvax#638
 * Implementation: telvax/telvax#639 (deterministic pairwise accumulation contract, #635), telvax/telvax#642 (native streaming logistic SGD kernel, #634)
