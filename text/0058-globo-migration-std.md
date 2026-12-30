@@ -1,7 +1,7 @@
 # RFC: stdlib para migração de pipelines de dados e agentes (família Globo)
 
-* Status: draft | accepted | implemented | rejected
-* Pull request: #
+* Status: accepted
+* Pull request: #58
 * Implementation: `telvax/telvax` issues #696–#705; trabalho local em `~/telvax` e `~/globo-telvax`
 
 ## Summary
