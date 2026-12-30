@@ -1,6 +1,6 @@
 # RFC: random values with std.random
 
-* Status: accepted
+* Status: implemented
 * Issues: telvax/telvax#152
 * Implementation: telvax/telvax (pull request to be linked)
 

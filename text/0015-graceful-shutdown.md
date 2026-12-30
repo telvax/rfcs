@@ -1,6 +1,6 @@
 # RFC: stopping a server without cutting its work
 
-* Status: accepted
+* Status: implemented
 * Issues: telvax/telvax#174
 * Implementation: telvax/telvax (pull request to be linked)
 

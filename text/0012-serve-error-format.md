@@ -1,6 +1,6 @@
 # RFC: errors in the form FastAPI clients read
 
-* Status: accepted
+* Status: implemented
 * Issues: telvax/telvax#171
 * Implementation: telvax/telvax (pull request to be linked)
 

@@ -1,6 +1,6 @@
 # RFC: native scalar reductions and the C-ABI scalar bridge
 
-* Status: accepted
+* Status: implemented
 * Pull request: #44
 * Issues: telvax/telvax#486 (follow-up to RFC 0028)
 * Implementation: telvax/telvax#618

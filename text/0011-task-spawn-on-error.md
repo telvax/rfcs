@@ -1,6 +1,6 @@
 # RFC: a background task tells a function when it fails
 
-* Status: accepted
+* Status: implemented
 * Issues: telvax/telvax#170
 * Implementation: telvax/telvax (pull request to be linked)
 

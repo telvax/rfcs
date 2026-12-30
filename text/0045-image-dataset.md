@@ -1,6 +1,6 @@
 # RFC: `std.frame.from_image_dir`, a Frame from a folder of images
 
-* Status: accepted
+* Status: implemented
 * Pull request: #45
 * Issues: telvax/telvax#588
 * Related: RFC 0030 (`std.image`), RFC 0034 (script mode and dynamic frames)
